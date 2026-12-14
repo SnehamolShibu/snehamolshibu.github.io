@@ -73,3 +73,46 @@ dialog h2{font-size:26px;margin-bottom:14px}
 .admin header{text-align:center;padding:28px 0 10px}
 .admin header h1{font-size:40px;margin-top:10px}
 .admin .av{width:84px;height:84px}
+/* ---------- aesthetic layer ---------- */
+body{background:
+ radial-gradient(60vmax 50vmax at -10% -10%,light-dark(#ffd6e4,#3a1b2a) 0,transparent 60%),
+ radial-gradient(55vmax 45vmax at 110% 30%,light-dark(#cdf5ea,#123129) 0,transparent 60%),
+ radial-gradient(60vmax 50vmax at 30% 110%,light-dark(#ffe7a8,#2d2410) 0,transparent 60%),
+ var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+ background-image:radial-gradient(light-dark(#d9bf6a,#5a4b22) 1px,transparent 1.4px);background-size:22px 22px}
+#app,.wrap{position:relative;z-index:1}
+.disc{background:light-dark(#3a2c0a,#fff4c4);color:light-dark(#fff4c4,#3a2c0a);letter-spacing:.01em}
+header{position:relative}
+.spark{position:absolute;pointer-events:none;animation:tw 4s ease-in-out infinite}
+.spark.s1{top:34px;left:8%;width:38px;color:var(--pink)}
+.spark.s2{top:120px;right:9%;width:30px;color:var(--mint);animation-delay:1.2s}
+.spark.s3{top:150px;left:5%;width:18px;color:light-dark(#e2b93b,#f3d36b);animation-delay:2s}
+.spark.s4{top:60px;right:22%;width:16px;color:var(--pink);animation-delay:.6s}
+@keyframes tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(12deg)}}
+.avwrap{position:relative;display:inline-block}
+.av{width:124px;height:124px;border:6px solid #fff;box-shadow:0 0 0 3px var(--pink),0 14px 30px light-dark(#d9a23a55,#0008)}
+.hi{position:absolute;right:-26px;top:6px;background:var(--mint);color:light-dark(#fff,#10221d);font:700 22px/1 "Dancing Script",cursive;padding:6px 12px;border-radius:999px;transform:rotate(12deg);box-shadow:0 6px 14px #0002}
+header h1{letter-spacing:-.01em}
+header h1 em{font:700 1.18em/1 "Dancing Script",cursive;color:var(--pink);font-style:normal;display:inline-block;transform:rotate(-4deg)}
+header p{font-size:17px}
+.find{background:light-dark(#ffffffcc,#2b2412cc);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:2px solid #fff8;border-radius:26px}
+.find input{border-radius:999px;background:light-dark(#fffdf5,#1f1a0b);padding-inline:18px}
+.find .btn{border-radius:999px;background:var(--pink);color:#fff}
+.chip{border:2px solid transparent;background:light-dark(#ffffffb3,#2b2412b3);box-shadow:0 3px 10px light-dark(#d9a23a22,#0004)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.card{background:light-dark(#fffdf6,#2b2412);border-radius:26px;box-shadow:0 10px 30px light-dark(#d9a23a2e,#0006);padding:16px 16px 18px;transition:transform .25s,box-shadow .25s,border-color .3s}
+.card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 16px 40px light-dark(#d9a23a44,#0008)}
+.card .n{font-size:20px;background:var(--pink);color:#fff;border-radius:999px;padding:8px 14px;transform:rotate(-6deg);box-shadow:0 4px 10px #d93b7244}
+.st{background:light-dark(#fff1bf,#3a3118)}
+.card h2{font-size:22px}
+.media>*{border-radius:20px}
+.buy{border-radius:999px;background:linear-gradient(135deg,#2fd3b3,#0c8170);color:#fff;box-shadow:0 8px 18px #0c817044;gap:8px}
+.buy::after{content:"→";transition:transform .2s}
+.buy:hover::after{transform:translateX(4px)}
+footer{border-top:0;position:relative;margin-top:40px;padding-top:40px}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:radial-gradient(circle at 10px -2px,transparent 10px,var(--line) 11px,transparent 12px) 0 0/20px 14px repeat-x}
+footer h3{font:700 28px/1 "Dancing Script",cursive;color:var(--pink)}
+.empty h2{font-family:"Dancing Script",cursive;font-size:40px;color:var(--pink)}
+.find .btn{padding:0 16px}.find small:empty{display:none}
+.find .row .btn{flex:none}.find .row input{flex:1;width:auto}
