@@ -22,7 +22,7 @@ function render(){
  document.title=S.title||'My favourite finds';
  $('app').innerHTML=
  '<div class="disc">This page contains affiliate links. I may earn a small commission if you buy through them, at no extra cost to you.</div>'+
- '<header class="wrap">'+SPARKS+(okPath(S.avatar)?'<span class="avwrap"><img class="av" alt="" src="'+esc(S.avatar)+'?v='+Date.now()+'"><span class="hi">hi ♡</span></span>':'')+'<h1>'+fancy(S.title)+'</h1><p>'+esc(S.intro)+'</p>'+
+ '<header class="wrap">'+SPARKS+(okPath(S.avatar)?'<span class="avwrap"><img class="av" alt="" src="'+esc(S.avatar)+'?v='+Date.now()+'"><span class="hi">hi ♡</span></span>':'')+'<h1>'+fancy(S.title)+'</h1><p>'+esc(S.intro)+'</p>'+(okPath(S.guide)?'<a class="guide" href="'+esc(S.guide)+'" target="_blank" rel="noopener">📄 Free guide: Build your own shop page</a>':'')+
  (P.length?'<form class="find" id="find" role="search"><label for="num">Search products</label><div class="row"><input id="num" type="search" placeholder="Try: scarf, tea, #3" autocomplete="off" value="'+esc(qv)+'"><button class="btn">Search</button></div><small id="fm"></small></form>':'')+
  '</header><main class="wrap">'+
  (stores().length>2?'<div class="bar">'+stores().map(s=>'<button class="chip" aria-pressed="'+(s===f)+'">'+esc(s)+'</button>').join('')+'</div>':'')+
