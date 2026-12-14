@@ -26,7 +26,7 @@ function render(){
  (P.length?'<form class="find" id="find" role="search"><label for="num">Search products</label><div class="row"><input id="num" type="search" placeholder="Try: scarf, tea, #3" autocomplete="off" value="'+esc(qv)+'"><button class="btn">Search</button></div><small id="fm"></small></form>':'')+
  '</header><main class="wrap">'+
  (stores().length>2?'<div class="bar">'+stores().map(s=>'<button class="chip" aria-pressed="'+(s===f)+'">'+esc(s)+'</button>').join('')+'</div>':'')+
- (P.length?'<div class="grid">'+list.map(p=>'<article class="card" id="p'+p.n+'" data-n="'+p.n+'" data-s="'+esc((p.name+' '+p.note+' '+p.store).toLowerCase())+'"><div class="top"><span class="n">#'+p.n+'</span><span class="tags"><span class="st '+esc(String(p.store).toLowerCase())+'">'+esc(p.store)+'</span><span class="st">Affiliate link</span></span></div>'+media(p)+'<h2>'+esc(p.name)+'</h2><p>'+esc(p.note)+'</p>'+(okUrl(p.url)?'<a class="buy" href="'+esc(p.url)+'" target="_blank" rel="noopener sponsored nofollow">Buy on '+esc(p.store)+'</a>':'')+'</article>').join('')+'</div>':'<div class="empty"><h2>Products coming soon ♡</h2></div>')+
+ (P.length?'<div class="grid">'+list.map(p=>'<article class="card" id="p'+p.n+'" data-n="'+p.n+'" data-s="'+esc((p.name+' '+p.note+' '+p.store).toLowerCase())+'"><div class="top"><span class="n">#'+p.n+'</span><span class="tags"><span class="st '+esc(String(p.store).toLowerCase())+'">'+esc(p.store)+'</span><span class="st">Affiliate link</span></span></div>'+media(p)+'<h2>'+esc(p.name)+'</h2><p>'+esc(p.note)+'</p>'+(okUrl(p.url)?'<a class="buy" href="'+esc(p.url)+'" target="_blank" rel="noopener sponsored nofollow">Buy on '+esc(p.store)+'</a>':'')+'<button type="button" class="share" data-share="'+p.n+'">🔗 Share this product</button></article>').join('')+'</div>':'<div class="empty"><h2>Products coming soon ♡</h2></div>')+
  '</main><footer class="wrap"><h3>Disclosure</h3>'+
  '<p>As an Amazon Associate I earn from qualifying purchases.</p>'+
  '<p>Links on this page are affiliate links (Amazon, Meesho and other stores). If you buy through them, I may earn a commission. You pay the same price.</p>'+
@@ -34,10 +34,16 @@ function render(){
  '<p>These are my personal picks. Nothing here is medical, health or professional advice.</p></footer>';
  filt();
 }
-function filt(){const v=qv.trim().toLowerCase().replace(/^#/,'');let k=0;document.querySelectorAll('.card').forEach(c=>{const ok=!v||(/^\d+$/.test(v)?c.dataset.n===v:v.split(/\s+/).every(w=>c.dataset.s.includes(w)));c.hidden=!ok;if(ok)k++});const m=$('fm');if(m)m.textContent=!v?'':k?(k+' product'+(k>1?'s':'')+' found'):'Nothing found. Try another word or number.'}
+function filt(){const v=qv.trim().toLowerCase().replace(/^#/,'');let k=0;document.querySelectorAll('.card').forEach(c=>{const ok=!v||(/^\d+$/.test(v)?c.dataset.n===v:v.split(/\s+/).every(w=>c.dataset.s.includes(w)));c.hidden=!ok;if(ok)k++});const m=$('fm');if(m)m.innerHTML=!v?'':(k?(k+' product'+(k>1?'s':'')+' found'):'Nothing found. Try another word or number.')+' <button type="button" class="showall" id="all">Show all products</button>'}
 function hit(n){const el=$('p'+n);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),2500)}
 document.addEventListener('input',e=>{if(e.target.id==='num'){qv=e.target.value;filt()}});
-document.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){f=c.textContent;render()}});
+const base=()=>location.href.split('#')[0].split('?')[0];
+function copy(t,b){const done=()=>{const o=b.textContent;b.textContent='Copied ✓';setTimeout(()=>b.textContent=o,1800)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>prompt('Copy this link:',t));else prompt('Copy this link:',t)}
+document.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){f=c.textContent;render()}
+ if(e.target.id==='all'){qv='';const i=$('num');if(i)i.value='';filt();history.replaceState(null,'',base());window.scrollTo({top:0,behavior:'smooth'})}
+ const sh=e.target.closest('[data-share]');if(sh){const u=base()+'#'+sh.dataset.share;if(navigator.share)navigator.share({url:u}).catch(()=>{});else copy(u,sh)}});
+function fromUrl(){const h=location.hash.match(/^#(\d+)$/),q=location.search.match(/[?&]p=(\d+)/),n=h?h[1]:q?q[1]:'';if(!n)return;if(f!=='All'){f='All';render()}qv=n;const i=$('num');if(i)i.value=n;filt();setTimeout(()=>hit(+n),150)}
+window.addEventListener('hashchange',fromUrl);
 document.addEventListener('submit',e=>{if(e.target.id!=='find')return;e.preventDefault();qv=$('num').value;const t=qv.trim().replace(/^#/,'');
  if(/^\d+$/.test(t)){if(f!=='All'){f='All';render()}filt();const p=P.find(x=>x.n===+t);if(p)hit(p.n);else $('fm').textContent='No product #'+t+' yet. Check the video again?';return}
  filt();const first=document.querySelector('.card:not([hidden])');if(first)first.scrollIntoView({behavior:'smooth',block:'start'});$('num').blur()});
@@ -45,6 +51,6 @@ document.addEventListener('submit',e=>{if(e.target.id!=='find')return;e.preventD
  try{const t='?t='+Date.now();const[a,b]=await Promise.all([fetch('site.json'+t).then(r=>r.json()),fetch('products.json'+t).then(r=>r.json())]);S=a;P=Array.isArray(b)?b:[]}
  catch(e){$('app').innerHTML='<p class="loading">Could not load the shop. Please refresh.</p>';return}
  render();
- const n=location.hash.match(/^#(\d+)$/);if(n){qv=n[1];filt();hit(+n[1])}
+ fromUrl();
 })();
 }

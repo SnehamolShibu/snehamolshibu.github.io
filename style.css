@@ -162,3 +162,7 @@ body::before{display:block;content:"";position:fixed;inset:0;pointer-events:none
 .st.amazon{color:#9a5a1a;background:#fbf1e6}.st.meesho{color:#9b3a66;background:#fbeaf1}
 .buy:hover{background:#7c9b80}
 footer h3,.empty h2{color:#7c9b80}
+
+.share{align-self:flex-start;background:none;border:0;padding:6px 0;font:inherit;font-size:14px;font-weight:600;color:var(--soft);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.showall{background:none;border:0;padding:0 0 0 6px;font:inherit;font-weight:700;color:inherit;text-decoration:underline;cursor:pointer}
+.plink{display:block;margin-top:6px;background:light-dark(#eef7f0,#1f3326);border:1px solid light-dark(#cfe6d6,#2f4f3a);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;text-align:left;cursor:pointer;word-break:break-all;color:inherit}

@@ -54,6 +54,7 @@ function main(note){
  '<p class="small">Changes go live on your website in about 1 minute. <button class="btn ghost" id="out" style="min-height:36px;margin-left:8px">Log out</button></p>';
 }
 document.addEventListener('click',e=>{
+ const cp=e.target.closest('[data-copy]');if(cp){const t=cp.dataset.copy,o=cp.textContent,ok=()=>{cp.textContent='Copied ✓ Paste it in your video description';setTimeout(()=>cp.textContent=o,2500)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>prompt('Copy this link:',t));else prompt('Copy this link:',t);return}
  if(e.target.id==='add')openP();if(e.target.id==='prof')openProf();
  if(e.target.id==='out'){ls.del('shop_token');T='';setup()}
  const ed=e.target.closest('[data-edit]');if(ed)openP(+ed.dataset.edit);
@@ -100,7 +101,7 @@ function openP(n){
    }
    busy(true,'Saving…');
    await saveProducts(P.filter(x=>x.n!==n).concat([q]).sort((a,b)=>a.n-b.n),(n?'Update':'Add')+' product #'+q.n);
-   dlg().close();main('Saved ✓ #'+q.n+' will show on your website in about 1 minute.');
+   dlg().close();main('Saved ✓ #'+q.n+' will show on your website in about 1 minute. Its direct link: '+site()+'#'+q.n);
   }catch(err){busy(false,'Could not save: '+err.message)}
  };
 }
