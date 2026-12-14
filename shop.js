@@ -14,7 +14,8 @@ function media(p){
  if(!a.length)return'';return'<div class="media">'+a.join('')+'</div>'+(a.length>1?'<div class="mcount">Swipe for all '+a.length+' →</div>':'')}
 const star='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>';
 const SPARKS=['s1','s2','s3','s4'].map(c=>'<span class="spark '+c+'" aria-hidden="true">'+star+'</span>').join('');
-function fancy(t){t=String(t||'');const i=t.trim().lastIndexOf(' ');return i<0?esc(t):esc(t.slice(0,i))+' <em>'+esc(t.slice(i+1))+'</em>'}
+const rb=t=>'<span class="rb">'+[...t].map(c=>c===' '?' ':'<span>'+esc(c)+'</span>').join('')+'</span>';
+function fancy(t){t=String(t||'').trim();const i=t.lastIndexOf(' ');return i<0?rb(t):rb(t.slice(0,i))+' <em>'+esc(t.slice(i+1))+'</em>'}
 const stores=()=>['All',...new Set(P.map(p=>p.store))];
 function render(){
  const list=P.filter(p=>f==='All'||p.store===f).sort((a,b)=>b.n-a.n);
@@ -25,7 +26,7 @@ function render(){
  (P.length?'<form class="find" id="find" role="search"><label for="num">Search products</label><div class="row"><input id="num" type="search" placeholder="Try: scarf, tea, #3" autocomplete="off" value="'+esc(qv)+'"><button class="btn">Search</button></div><small id="fm"></small></form>':'')+
  '</header><main class="wrap">'+
  (stores().length>2?'<div class="bar">'+stores().map(s=>'<button class="chip" aria-pressed="'+(s===f)+'">'+esc(s)+'</button>').join('')+'</div>':'')+
- (P.length?'<div class="grid">'+list.map(p=>'<article class="card" id="p'+p.n+'" data-n="'+p.n+'" data-s="'+esc((p.name+' '+p.note+' '+p.store).toLowerCase())+'"><div class="top"><span class="n">#'+p.n+'</span><span class="tags"><span class="st">'+esc(p.store)+'</span><span class="st">Affiliate link</span></span></div>'+media(p)+'<h2>'+esc(p.name)+'</h2><p>'+esc(p.note)+'</p>'+(okUrl(p.url)?'<a class="buy" href="'+esc(p.url)+'" target="_blank" rel="noopener sponsored nofollow">Buy on '+esc(p.store)+'</a>':'')+'</article>').join('')+'</div>':'<div class="empty"><h2>Products coming soon ♡</h2></div>')+
+ (P.length?'<div class="grid">'+list.map(p=>'<article class="card" id="p'+p.n+'" data-n="'+p.n+'" data-s="'+esc((p.name+' '+p.note+' '+p.store).toLowerCase())+'"><div class="top"><span class="n">#'+p.n+'</span><span class="tags"><span class="st '+esc(String(p.store).toLowerCase())+'">'+esc(p.store)+'</span><span class="st">Affiliate link</span></span></div>'+media(p)+'<h2>'+esc(p.name)+'</h2><p>'+esc(p.note)+'</p>'+(okUrl(p.url)?'<a class="buy" href="'+esc(p.url)+'" target="_blank" rel="noopener sponsored nofollow">Buy on '+esc(p.store)+'</a>':'')+'</article>').join('')+'</div>':'<div class="empty"><h2>Products coming soon ♡</h2></div>')+
  '</main><footer class="wrap"><h3>Disclosure</h3>'+
  '<p>As an Amazon Associate I earn from qualifying purchases.</p>'+
  '<p>Links on this page are affiliate links (Amazon, Meesho and other stores). If you buy through them, I may earn a commission. You pay the same price.</p>'+

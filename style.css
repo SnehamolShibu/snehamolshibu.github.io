@@ -116,3 +116,30 @@ footer h3{font:700 28px/1 "Dancing Script",cursive;color:var(--pink)}
 .empty h2{font-family:"Dancing Script",cursive;font-size:40px;color:var(--pink)}
 .find .btn{padding:0 16px}.find small:empty{display:none}
 .find .row .btn{flex:none}.find .row input{flex:1;width:auto}
+/* ---------- white & black theme ---------- */
+:root,:root[data-theme=dark]{color-scheme:light;--bg:#ffffff;--card:#ffffff;--ink:#111111;--soft:#555555;--mint:#12b39a;--pink:#ff3d7f;--line:#ececec}
+body{background:#fff;color:#111}
+body::before{display:none}
+.disc{background:#111;color:#fff}
+.av{box-shadow:0 0 0 3px #111,0 12px 28px #0002}
+.hi{background:#111;color:#fff}
+.rb span:nth-child(5n+1){color:#ff3d7f}.rb span:nth-child(5n+2){color:#ff9f1c}.rb span:nth-child(5n+3){color:#12b39a}.rb span:nth-child(5n+4){color:#7b5cff}.rb span:nth-child(5n){color:#ffc300}
+header p{color:#444}
+.find{background:#fff;border:2px solid #111;box-shadow:6px 6px 0 #111;backdrop-filter:none;-webkit-backdrop-filter:none}
+.find input{background:#fff;border-color:#ddd}
+.find .btn{background:#111;color:#fff}
+.chip{background:#fff;border:2px solid #111;box-shadow:none}
+.chip[aria-pressed=true]{background:#111;color:#fff}
+.card{background:#fff;border:2px solid #111;box-shadow:6px 6px 0 #111}
+.card:hover{box-shadow:9px 9px 0 #111;transform:translate(-2px,-2px)}
+.card.hit{border-color:#ff3d7f;box-shadow:6px 6px 0 #ff3d7f}
+.card .n{background:#111;color:#fff;box-shadow:none}
+.st{background:#f4f4f4;color:#111}
+.st.amazon{color:#e47911;background:#fff3e6}.st.meesho{color:#c3207a;background:#fde8f3}.st.flipkart{color:#2874f0;background:#e8f0fe}.st.myntra{color:#ff3f6c;background:#ffe9ee}
+.buy{background:#111;box-shadow:none}
+.buy:hover{background:#ff3d7f}
+footer::before{background:none;border-top:2px dashed #ddd;height:0}
+footer h3{color:#ff3d7f}
+.empty h2{color:#ff3d7f}
+.panel{border:2px solid #111;box-shadow:6px 6px 0 #111}
+dialog{background:#fff;color:#111;border:2px solid #111}
