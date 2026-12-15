@@ -168,3 +168,18 @@ footer h3,.empty h2{color:#7c9b80}
 .plink{display:block;margin-top:6px;background:light-dark(#eef7f0,#1f3326);border:1px solid light-dark(#cfe6d6,#2f4f3a);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;text-align:left;cursor:pointer;word-break:break-all;color:inherit}
 
 .guide{display:inline-block;margin:4px 0 14px;padding:12px 18px;border-radius:14px;background:light-dark(#eef7f0,#1f3326);border:2px dashed light-dark(#8fc2a0,#4f7f5e);color:inherit;font-weight:700;text-decoration:none}
+
+/* ---------- resources & notes ---------- */
+.rtitle{font:700 34px/1.1 "Dancing Script",cursive;color:#7c9b80;text-align:center;margin:6px 0 16px}
+.resw{padding-bottom:18px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.res{background:#fff;border:1.5px solid #111;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 30px #0000000f}
+.rhead{display:flex;gap:10px;align-items:center}
+.ric{font-size:26px;line-height:1}
+.res h3{font-size:19px;font-weight:700}
+.res p,.rnote{margin:0;color:var(--soft);font-size:15px;overflow-wrap:anywhere}
+.rnote{background:#f6f9f6;border-radius:14px;padding:12px 14px;color:#222;max-height:60vh;overflow:auto}
+.ropen{align-self:flex-start;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:#111;color:#fff;border:0;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;margin-top:auto}
+.ropen:hover{background:#7c9b80}
+[hidden]{display:none!important}
+.list .item .btn{padding:0 12px}
